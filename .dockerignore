@@ -1,0 +1,15 @@
+node_modules
+.git
+.gitignore
+README.md
+.eslintrc*
+eslint.config.js
+.vscode
+.idea
+*.log
+dist
+.env*.local
+Dockerfile
+.dockerignore
+contenido
+scripts

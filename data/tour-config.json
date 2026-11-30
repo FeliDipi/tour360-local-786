@@ -1,0 +1,425 @@
+{
+  "site": {
+    "brand": {
+      "name": "Local 786",
+      "pageTitle": "Local 786 · Recorrido 360",
+      "logo": "/brand/logo-local786.svg",
+      "favicon": "/brand/favicon-local786.svg",
+      "colors": {
+        "accent": "#1f4fd1",
+        "background": "#0e1420",
+        "text": "#ffffff"
+      }
+    },
+    "contact": {
+      "phone": "+54 11 0000-0000",
+      "whatsapp": "5491100000000",
+      "whatsappMessage": "Hola! Vi el recorrido 360 del Local 786 y quiero coordinar una visita.",
+      "email": "info@local786.com.ar",
+      "website": "https://local786.com.ar",
+      "address": "Av. Principal 786, Centro"
+    },
+    "cta": {
+      "label": "Agendar visita",
+      "url": "https://local786.com.ar/visitas"
+    },
+    "social": [
+      {
+        "network": "instagram",
+        "url": "https://instagram.com/local786"
+      },
+      {
+        "network": "facebook",
+        "url": "https://facebook.com/local786"
+      }
+    ],
+    "about": {
+      "description": "Local comercial en alquiler sobre avenida, en plena zona comercial. Planta baja con vidriera de unos 6 m a la calle, salón amplio y luminoso, dos baños, office y depósito. Ideal para retail, showroom, oficina comercial o gastronomía liviana.",
+      "details": [
+        {
+          "label": "Operación",
+          "value": "Alquiler"
+        },
+        {
+          "label": "Superficie total",
+          "value": "≈ 140 m²"
+        },
+        {
+          "label": "Salón principal",
+          "value": "≈ 85 m²"
+        },
+        {
+          "label": "Frente vidriado",
+          "value": "≈ 6 m"
+        },
+        {
+          "label": "Baños",
+          "value": "2"
+        },
+        {
+          "label": "Depósito",
+          "value": "≈ 15 m²"
+        },
+        {
+          "label": "Alquiler mensual",
+          "value": "Consultar"
+        },
+        {
+          "label": "Expensas",
+          "value": "No posee"
+        },
+        {
+          "label": "Disponibilidad",
+          "value": "Inmediata"
+        }
+      ],
+      "schedule": [
+        {
+          "label": "Visitas lunes a viernes",
+          "value": "09:00 – 18:00"
+        },
+        {
+          "label": "Visitas sábados",
+          "value": "09:00 – 13:00"
+        }
+      ],
+      "amenities": [
+        "Vidriera a la calle",
+        "Zona de alto tránsito",
+        "Piso vinílico símil madera",
+        "Cielorraso con iluminación LED",
+        "Revestimiento de piedra",
+        "2 baños",
+        "Office con doble bacha",
+        "Termotanque 80 L",
+        "Depósito",
+        "Tablero eléctrico independiente"
+      ]
+    }
+  },
+  "initialPanorama": "fachada",
+  "panoramasPath": [
+    "/textures/fachada/",
+    "/textures/salon-frente/",
+    "/textures/salon-fondo/",
+    "/textures/banos/",
+    "/textures/office/"
+  ],
+  "galleriesPath": [],
+  "panoramas": [
+    {
+      "id": "fachada",
+      "title": "Fachada",
+      "description": "Frente del local sobre la avenida, con alero y acceso vidriado.",
+      "pathIndex": 0,
+      "type": "equirectangular",
+      "hotspots": [
+        {
+          "id": "hs_fachada_salon-frente",
+          "position": [
+            0,
+            -6.47,
+            24.148
+          ],
+          "origin": "0,-15",
+          "targetPanorama": "salon-frente",
+          "title": "Entrar al local",
+          "description": "",
+          "type": "360-image"
+        }
+      ],
+      "infoPoints": [
+        {
+          "id": "ip_fachada_1",
+          "position": [
+            -24.358,
+            -3.047,
+            4.735
+          ],
+          "origin": "79,-7",
+          "title": "Vidriera sobre la calle",
+          "content": "Frente vidriado continuo, ideal para exhibición y cartelería con alta visibilidad desde la vereda."
+        },
+        {
+          "id": "ip_fachada_2",
+          "position": [
+            24.359,
+            0,
+            -5.624
+          ],
+          "origin": "-103,0",
+          "title": "Zona comercial",
+          "content": "Avenida con comercios, edificios residenciales y buen flujo peatonal todo el día."
+        },
+        {
+          "id": "ip_fachada_3",
+          "position": [
+            -19.078,
+            -2.179,
+            -16.009
+          ],
+          "origin": "130,-5",
+          "title": "Estacionamiento",
+          "content": "Estacionamiento sobre la calle en ambas manos, frente al local."
+        }
+      ]
+    },
+    {
+      "id": "salon-frente",
+      "title": "Salón · Frente",
+      "description": "Salón principal junto a la vidriera, con piso vinílico y pared de piedra.",
+      "pathIndex": 1,
+      "type": "equirectangular",
+      "hotspots": [
+        {
+          "id": "hs_salon-frente_salon-fondo",
+          "position": [
+            0,
+            -2.179,
+            24.905
+          ],
+          "origin": "0,-5",
+          "targetPanorama": "salon-fondo",
+          "title": "Ir al fondo del salón",
+          "description": "",
+          "type": "360-image"
+        },
+        {
+          "id": "hs_salon-frente_fachada",
+          "position": [
+            10.487,
+            -3.047,
+            -22.489
+          ],
+          "origin": "-155,-7",
+          "targetPanorama": "fachada",
+          "title": "Salir a la vereda",
+          "description": "",
+          "type": "360-image"
+        }
+      ],
+      "infoPoints": [
+        {
+          "id": "ip_salon-frente_1",
+          "position": [
+            -9.352,
+            -1.308,
+            -23.148
+          ],
+          "origin": "158,-3",
+          "title": "Vidriera de ~6 m",
+          "content": "Luz natural durante todo el día y vista directa a la avenida."
+        },
+        {
+          "id": "ip_salon-frente_2",
+          "position": [
+            22.262,
+            0.872,
+            -11.343
+          ],
+          "origin": "-117,2",
+          "title": "Pared de piedra",
+          "content": "Revestimiento de piedra natural que se puede usar como fondo de exhibición o mostrador."
+        },
+        {
+          "id": "ip_salon-frente_3",
+          "position": [
+            -15.95,
+            -19.151,
+            1.958
+          ],
+          "origin": "83,-50",
+          "title": "Piso vinílico",
+          "content": "Piso vinílico símil madera de alto tránsito, combinado con porcelanato gris en la circulación."
+        }
+      ]
+    },
+    {
+      "id": "salon-fondo",
+      "title": "Salón · Fondo",
+      "description": "Vista del salón completo desde el fondo, con acceso al pasillo de servicios.",
+      "pathIndex": 2,
+      "type": "equirectangular",
+      "hotspots": [
+        {
+          "id": "hs_salon-fondo_salon-frente",
+          "position": [
+            0,
+            -2.179,
+            24.905
+          ],
+          "origin": "0,-5",
+          "targetPanorama": "salon-frente",
+          "title": "Ir hacia la vidriera",
+          "description": "",
+          "type": "360-image"
+        },
+        {
+          "id": "hs_salon-fondo_banos",
+          "position": [
+            6.025,
+            -2.179,
+            -24.165
+          ],
+          "origin": "-166,-5",
+          "targetPanorama": "banos",
+          "title": "Pasillo a baños",
+          "description": "",
+          "type": "360-image"
+        }
+      ],
+      "infoPoints": [
+        {
+          "id": "ip_salon-fondo_1",
+          "position": [
+            24.032,
+            0,
+            6.891
+          ],
+          "origin": "-74,0",
+          "title": "Tablero eléctrico",
+          "content": "Tablero independiente con térmicas y disyuntor. Instalación apta para equipos de aire acondicionado."
+        },
+        {
+          "id": "ip_salon-fondo_2",
+          "position": [
+            16.826,
+            -12.5,
+            -13.625
+          ],
+          "origin": "-129,-30",
+          "title": "Conexiones de agua",
+          "content": "Bocas de agua preinstaladas, útiles para una barra de café o un mostrador con pileta."
+        },
+        {
+          "id": "ip_salon-fondo_3",
+          "position": [
+            0,
+            16.07,
+            19.151
+          ],
+          "origin": "0,40",
+          "title": "Iluminación LED",
+          "content": "Cielorraso desmontable con spots LED embutidos en todo el salón."
+        }
+      ]
+    },
+    {
+      "id": "banos",
+      "title": "Baños",
+      "description": "Antebaño con lavatorio y dos baños independientes.",
+      "pathIndex": 3,
+      "type": "equirectangular",
+      "hotspots": [
+        {
+          "id": "hs_banos_salon-fondo",
+          "position": [
+            5.191,
+            -1.308,
+            -24.42
+          ],
+          "origin": "-168,-3",
+          "targetPanorama": "salon-fondo",
+          "title": "Volver al salón",
+          "description": "",
+          "type": "360-image"
+        },
+        {
+          "id": "hs_banos_office",
+          "position": [
+            -6.462,
+            -1.308,
+            -24.115
+          ],
+          "origin": "165,-3",
+          "targetPanorama": "office",
+          "title": "Ir al office",
+          "description": "",
+          "type": "360-image"
+        }
+      ],
+      "infoPoints": [
+        {
+          "id": "ip_banos_1",
+          "position": [
+            15.242,
+            3.479,
+            19.509
+          ],
+          "origin": "-38,8",
+          "title": "2 baños",
+          "content": "Dos baños completos e independientes, con ventilación forzada."
+        },
+        {
+          "id": "ip_banos_2",
+          "position": [
+            18.158,
+            -12.5,
+            -11.792
+          ],
+          "origin": "-123,-30",
+          "title": "Antebaño",
+          "content": "Antebaño con lavatorio de acero, espejo y dispenser."
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "title": "Office y depósito",
+      "description": "Office con doble bacha y depósito al fondo.",
+      "pathIndex": 4,
+      "type": "equirectangular",
+      "hotspots": [
+        {
+          "id": "hs_office_banos",
+          "position": [
+            -23.989,
+            -4.341,
+            5.538
+          ],
+          "origin": "77,-10",
+          "targetPanorama": "banos",
+          "title": "Volver a los baños",
+          "description": "",
+          "type": "360-image"
+        }
+      ],
+      "infoPoints": [
+        {
+          "id": "ip_office_1",
+          "position": [
+            0,
+            0.872,
+            24.985
+          ],
+          "origin": "0,2",
+          "title": "Depósito",
+          "content": "Depósito de ≈ 15 m² con iluminación propia, ideal para stock o archivo."
+        },
+        {
+          "id": "ip_office_2",
+          "position": [
+            -16.08,
+            6.891,
+            -17.859
+          ],
+          "origin": "138,16",
+          "title": "Termotanque 80 L",
+          "content": "Termotanque eléctrico de 80 litros para agua caliente en office y baños."
+        },
+        {
+          "id": "ip_office_3",
+          "position": [
+            -2.85,
+            -14.339,
+            -20.28
+          ],
+          "origin": "172,-35",
+          "title": "Office con doble bacha",
+          "content": "Kitchenette para el personal con dos piletas de doble bacha y mesada."
+        }
+      ]
+    }
+  ],
+  "galleries": []
+}
