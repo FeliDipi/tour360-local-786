@@ -1,0 +1,325 @@
+$accent: var(--color-accent, #007bff);
+$text: var(--color-text, #ffffff);
+$panel-bg: var(--color-bg, #000000);
+$radius: 8px;
+$transition: all 0.2s ease;
+
+// ---------------------------------------------------------------------------
+// Marca (arriba a la izquierda, sobre los selectores)
+// ---------------------------------------------------------------------------
+.brand-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  color: $text;
+  pointer-events: auto;
+  max-width: 100%;
+
+  &__logo {
+    height: 32px;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+
+  &__name {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Botones de acción (dentro de la tarjeta inferior)
+// ---------------------------------------------------------------------------
+.site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: $transition;
+    color: #fff;
+
+    &:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    &--cta {
+      background: $accent;
+    }
+
+    &--whatsapp {
+      background: #25d366;
+    }
+
+    &--ghost {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.4);
+      color: $text;
+
+      &:hover {
+        border-color: $accent;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Panel de información (drawer a la derecha / pantalla completa en mobile)
+// ---------------------------------------------------------------------------
+.info-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: flex-end;
+  animation: info-panel-fade 0.2s ease;
+
+  &__sheet {
+    width: min(420px, 100%);
+    height: 100%;
+    background: $panel-bg;
+    color: $text;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.4);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    animation: info-panel-slide 0.25s ease;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    h2 {
+      flex: 1;
+      font-size: 20px;
+      min-width: 0;
+    }
+  }
+
+  &__logo {
+    height: 40px;
+    width: auto;
+    max-width: 110px;
+    object-fit: contain;
+  }
+
+  &__close {
+    background: transparent;
+    border: none;
+    color: $text;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    opacity: 0.8;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  &__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__description {
+    font-size: 15px;
+    line-height: 1.55;
+    opacity: 0.9;
+    white-space: pre-line;
+  }
+
+  &__section {
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.65;
+      margin-bottom: 10px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    dt {
+      opacity: 0.75;
+    }
+
+    dd {
+      font-weight: 600;
+      text-align: right;
+    }
+  }
+
+  &__amenities {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    font-size: 14px;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+
+      svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: $accent;
+      }
+    }
+  }
+
+  &__contact {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+
+    a,
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: $text;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    a:hover {
+      color: $accent;
+    }
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: $text;
+      transition: $transition;
+
+      &:hover {
+        background: $accent;
+        border-color: $accent;
+      }
+    }
+  }
+
+  &__footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    .site-actions__btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+@keyframes info-panel-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes info-panel-slide {
+  from {
+    transform: translateX(40px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-header {
+    padding: 6px 12px 6px 6px;
+
+    &__logo {
+      height: 26px;
+    }
+
+    &__name {
+      font-size: 13px;
+    }
+  }
+
+  .site-actions {
+    margin-top: 10px;
+
+    &__btn {
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+  }
+
+  .info-panel__amenities {
+    grid-template-columns: 1fr;
+  }
+}

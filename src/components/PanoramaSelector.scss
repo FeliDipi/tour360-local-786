@@ -1,0 +1,242 @@
+// Variables heredadas
+$primary-color: var(--color-text, #ffffff);
+$secondary-color: #000000;
+$accent-color: var(--color-accent, #007bff);
+$background-color: var(--color-bg, #000000);
+$text-color: var(--color-text, #ffffff);
+$shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+$border-radius: 8px;
+$transition: all 0.3s ease;
+
+.panorama-selector {
+  position: relative;
+  min-width: 220px;
+  max-width: 320px;
+  width: 100%;
+  z-index: 1000;
+
+  &__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: $border-radius;
+    color: $text-color;
+    cursor: pointer;
+    transition: $transition;
+    font-size: 14px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    text-align: left;
+
+    &:hover:not(:disabled) {
+      background: rgba(0, 0, 0, 0.95);
+      border-color: $accent-color;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $accent-color;
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+    }
+
+    &-text {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &-icon {
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+
+      &.open {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: $border-radius;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.2s ease;
+    max-height: 400px;
+    overflow: hidden;
+  }
+
+  &__list {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 4px;
+
+    // Estilo personalizado del scrollbar
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    // Firefox scrollbar
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) rgba(255, 255, 255, 0.05);
+  }
+
+  &__item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: $text-color;
+    cursor: pointer;
+    transition: $transition;
+    font-size: 14px;
+    text-align: left;
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &.active {
+      background: rgba(0, 123, 255, 0.2);
+      color: $accent-color;
+      font-weight: 500;
+
+      &:hover {
+        background: rgba(0, 123, 255, 0.3);
+      }
+    }
+
+    &-title {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &-check {
+      flex-shrink: 0;
+      color: $accent-color;
+    }
+  }
+}
+
+// Animación de aparición
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive - Mobile
+@media (max-width: 768px) {
+  .panorama-selector {
+    min-width: 180px;
+    max-width: calc(100vw - 40px);
+
+    &__trigger {
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    &__dropdown {
+      max-height: 300px;
+    }
+
+    &__list {
+      max-height: 300px;
+      padding: 2px;
+
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+    }
+
+    &__item {
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+  }
+}
+
+// Responsive - Muy pequeño (menos de 400px)
+@media (max-width: 400px) {
+  .panorama-selector {
+    min-width: 150px;
+
+    &__trigger {
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    &__dropdown {
+      max-height: 250px;
+    }
+
+    &__list {
+      max-height: 250px;
+    }
+
+    &__item {
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+  }
+}
+
+// Landscape mode en móviles
+@media (max-height: 500px) and (orientation: landscape) {
+  .panorama-selector {
+    &__dropdown {
+      max-height: 200px;
+    }
+
+    &__list {
+      max-height: 200px;
+    }
+  }
+}

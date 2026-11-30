@@ -1,0 +1,560 @@
+// Variables
+$primary-color: var(--color-text, #ffffff);
+$secondary-color: #000000;
+$accent-color: var(--color-accent, #007bff);
+$background-color: var(--color-bg, #000000);
+$text-color: var(--color-text, #ffffff);
+$shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+$border-radius: 8px;
+$transition: all 0.3s ease;
+
+@use "./components/EditorPanel.module.scss";
+@use "./components/PanoramaSelector.scss";
+@use "./components/HotspotSelector.scss";
+@use "./components/GalleryViewer.scss";
+@use "./components/Notification.scss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  background-color: $background-color;
+  color: $text-color;
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+.app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+// Componente Tour360
+.tour360 {
+  width: 100%;
+  height: 100%;
+  position: relative;
+
+  &__canvas {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  &__ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  &__selectors-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: auto;
+  }
+
+  // Columna superior izquierda: marca + selectores
+  &__top {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: calc(100% - 40px);
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  &__selectors-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    pointer-events: auto;
+  }
+
+  &__selector-container {
+    pointer-events: auto;
+  }
+
+  &__controls {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: auto;
+
+    &-button {
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: $text-color;
+      padding: 12px 16px;
+      border-radius: $border-radius;
+      cursor: pointer;
+      transition: $transition;
+      font-size: 14px;
+      backdrop-filter: blur(10px);
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.9);
+        border-color: $accent-color;
+      }
+
+      &.active {
+        background: $accent-color;
+        border-color: $accent-color;
+      }
+    }
+  }
+
+  &__info {
+    position: absolute;
+    bottom: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    text-align: center;
+    pointer-events: auto;
+
+    padding: 15px 20px;
+    border-radius: $border-radius;
+
+    background: rgba(0, 0, 0, 0.8);
+    margin-bottom: 10px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    width: calc(100vw - 40px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-direction: column;
+
+    &-title {
+      h2 {
+        font-size: 18px;
+        margin-bottom: 5px;
+        color: $text-color;
+      }
+
+      p {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+    }
+  }
+
+  &__loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    color: $text-color;
+
+    &-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top: 3px solid $accent-color;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    p {
+      font-size: 16px;
+    }
+  }
+}
+
+// Hotspot (puntos de interés)
+.hotspot {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  background: $accent-color;
+  border: 8px solid $primary-color;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: $transition;
+  animation: pulse 2s infinite;
+  box-shadow: $shadow;
+
+  &:hover {
+    transform: scale(1.2);
+    animation: none;
+  }
+
+  &.disabled {
+    cursor: not-allowed;
+    animation: none;
+  }
+
+  // Estilo especial para hotspots de galería
+  &--gallery {
+    background: $accent-color;
+    border-color: rgba(255, 255, 255, 0.9);
+
+    &::before {
+      content: "🖼️";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 24px;
+    }
+  }
+
+  &__tooltip {
+    position: absolute;
+    bottom: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: $text-color;
+    padding: 12px 24px;
+    border-radius: $border-radius;
+    font-size: 24px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: $transition;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 1000;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: rgba(0, 0, 0, 0.9);
+    }
+  }
+
+  &:hover &__tooltip {
+    opacity: 1;
+  }
+}
+
+// InfoPoint (puntos informativos)
+.infopoint {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  background: rgba(150, 150, 150, 0.8);
+  border: 5px solid rgba(200, 200, 200, 0.9);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: $transition;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+  &:hover {
+    background: rgba(180, 180, 180, 0.9);
+    transform: scale(1.1);
+  }
+
+  &__icon {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    font-family: Georgia, serif;
+    font-style: italic;
+  }
+
+  &__card {
+    position: absolute;
+    bottom: 78px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 24px 30px;
+    border-radius: $border-radius;
+    min-width: 375px;
+    max-width: 525px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(200, 200, 200, 0.5);
+    z-index: 1000;
+    animation: fadeInUp 0.3s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 12px solid transparent;
+      border-top-color: rgba(255, 255, 255, 0.95);
+    }
+
+    &-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: #666;
+      font-size: 36px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: $transition;
+
+      &:hover {
+        color: #333;
+      }
+    }
+
+    &-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #333;
+      margin: 0 0 12px 0;
+      padding-right: 30px;
+    }
+
+    &-content {
+      font-size: 21px;
+      color: #555;
+      line-height: 1.5;
+      margin: 0;
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+// Animaciones
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--color-accent, #007bff) 70%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 24px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .tour360 {
+    &__top {
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      gap: 8px;
+      max-width: calc(100% - 20px);
+    }
+
+    &__selectors-wrapper {
+      gap: 8px;
+      width: 100%;
+    }
+
+    &__selectors-container {
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      gap: 8px;
+      max-width: calc(100% - 20px);
+    }
+
+    &__selector-container {
+      max-width: 100%;
+    }
+
+    &__controls {
+      top: 10px;
+      left: 10px;
+      gap: 8px;
+
+      &-button {
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+    }
+
+    &__info {
+      bottom: 80px;
+
+      &-title {
+        padding: 12px 16px;
+
+        h2 {
+          font-size: 16px;
+        }
+
+        p {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+
+  .hotspot {
+    width: 48px;
+    height: 48px;
+    border-width: 6px;
+
+    &__tooltip {
+      font-size: 14px;
+      padding: 10px 14px;
+      bottom: 60px;
+    }
+  }
+
+  .infopoint {
+    width: 54px;
+    height: 54px;
+    border-width: 3px;
+
+    &__icon {
+      font-size: 27px;
+    }
+
+    &__card {
+      bottom: 72px;
+      min-width: 300px;
+      max-width: 420px;
+      padding: 21px 24px;
+
+      &-title {
+        font-size: 21px;
+      }
+
+      &-content {
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+// Responsive - Pantallas muy pequeñas
+@media (max-width: 400px) {
+  .tour360 {
+    &__info {
+      bottom: 70px;
+
+      &-title {
+        padding: 10px 14px;
+
+        h2 {
+          font-size: 14px;
+        }
+
+        p {
+          font-size: 11px;
+        }
+      }
+    }
+  }
+
+  .hotspot {
+    width: 44px;
+    height: 44px;
+    border-width: 5px;
+
+    &__tooltip {
+      font-size: 13px;
+      padding: 8px 12px;
+      bottom: 56px;
+    }
+  }
+
+  .infopoint {
+    width: 48px;
+    height: 48px;
+
+    &__icon {
+      font-size: 24px;
+    }
+
+    &__card {
+      bottom: 66px;
+      min-width: 270px;
+      max-width: 360px;
+      padding: 18px 21px;
+
+      &-title {
+        font-size: 20px;
+      }
+
+      &-content {
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+// Hide VR button when gallery is active
+.gallery-viewer ~ #VRButton,
+body:has(.gallery-viewer) #VRButton {
+  display: none !important;
+}
